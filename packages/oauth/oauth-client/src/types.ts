@@ -22,6 +22,7 @@ export type AuthorizeOptions = Simplify<
     | 'code_challenge_method'
   > & {
     signal?: AbortSignal
+    email?: string
   }
 >
 
