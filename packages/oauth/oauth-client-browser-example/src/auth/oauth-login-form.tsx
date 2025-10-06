@@ -34,7 +34,7 @@ export function OAuthLoginForm({
 
       if (!formRef.current?.reportValidity()) return
 
-      return signIn(value.replace('@', '').toLowerCase())
+      return signIn(value.toLowerCase())
     },
   })
 
@@ -64,13 +64,13 @@ export function OAuthLoginForm({
             autoCorrect="off"
             spellCheck="false"
             autoFocus={autoFocus}
-            pattern={
-              value.startsWith('http:') || value.startsWith('https:')
-                ? '^https?:\\/\\/([a-z0-9\\-]+\\.)*[a-z]{2,}(:\\d{1,5})?$'
-                : value.startsWith('did:')
-                  ? '^(did:plc:[a-z2-7]{24}|did:web:[a-z0-9._\\-]+)$'
-                  : '^@?[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9_\\-]+)+$'
-            }
+            // pattern={
+            //   value.startsWith('http:') || value.startsWith('https:')
+            //     ? '^https?:\\/\\/([a-z0-9\\-]+\\.)*[a-z]{2,}(:\\d{1,5})?$'
+            //     : value.startsWith('did:')
+            //       ? '^(did:plc:[a-z2-7]{24}|did:web:[a-z0-9._\\-]+)$'
+            //       : '^@?[a-zA-Z0-9\\-]+(\\.[a-zA-Z0-9_\\-]+)+$'
+            // }
             title={error ? String(error) : undefined}
             value={value}
             onChange={(e) => setValue(e.target.value)}

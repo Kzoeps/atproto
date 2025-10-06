@@ -310,7 +310,12 @@ export function useOAuth(options: UseOAuthOptions) {
       if (!client) throw new Error('Client not initialized')
       const state = stateRef.current
       const scope = scopeRef.current
-      const session = await client.signIn(input, { scope, state, ...options })
+      const session = await client.signIn('https://hypercerts.climateai.org', {
+        scope,
+        state,
+        email: input,
+        ...options,
+      })
       setSession(session)
       await onSignedIn(session, state ?? null)
     },

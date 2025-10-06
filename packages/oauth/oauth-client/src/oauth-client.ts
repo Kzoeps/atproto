@@ -285,7 +285,7 @@ export class OAuthClient extends CustomEventTarget<OAuthClientEventMap> {
       code_challenge_method: pkce.method,
       state,
       login_hint:
-        email ||
+        (email && email.replace(/\s/g, '')) ||
         (identityInfo
           ? identityInfo.handle !== HANDLE_INVALID
             ? identityInfo.handle

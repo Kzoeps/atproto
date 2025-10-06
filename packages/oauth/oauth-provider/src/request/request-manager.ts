@@ -1,4 +1,4 @@
-import { isAtprotoDid } from '@atproto/did'
+// import { isAtprotoDid } from '@atproto/did'
 import { LexiconResolutionError } from '@atproto/lexicon-resolver'
 import type { Account } from '@atproto/oauth-provider-api'
 import { isAtprotoOauthScope } from '@atproto/oauth-scopes'
@@ -6,7 +6,7 @@ import {
   OAuthAuthorizationRequestParameters,
   OAuthAuthorizationServerMetadata,
 } from '@atproto/oauth-types'
-import { isValidHandle } from '@atproto/syntax'
+// import { isValidHandle } from '@atproto/syntax'
 import { ClientAuth } from '../client/client-auth.js'
 import { ClientId } from '../client/client-id.js'
 import { Client } from '../client/client.js'
@@ -278,9 +278,9 @@ export class RequestManager {
     // @NOTE we to allow invalid case here, which is not spec'd anywhere.
     const hint = parameters.login_hint?.toLowerCase()
     if (hint) {
-      if (!isAtprotoDid(hint) && !isValidHandle(hint)) {
-        throw new AuthorizationError(parameters, `Invalid login_hint "${hint}"`)
-      }
+      // if (!isAtprotoDid(hint) && !isValidHandle(hint)) {
+      //   throw new AuthorizationError(parameters, `Invalid login_hint "${hint}"`)
+      // }
 
       // @TODO: ensure that the account actually exists on this server (there is
       // no point in showing the UI to the user if the account does not exist).
